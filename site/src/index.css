@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Juturu — type system néo-futuriste (9 graisses) ── */
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Thin.ttf')       format('truetype'); font-weight:100; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Extralight.ttf') format('truetype'); font-weight:200; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Light.ttf')      format('truetype'); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Regular.ttf')    format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Medium.ttf')     format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Semibold.ttf')   format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Bold.ttf')       format('truetype'); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Extrabold.ttf')  format('truetype'); font-weight:800; font-style:normal; font-display:swap; }
+@font-face { font-family:'Juturu'; src:url('/fonts/Juturu-Black.ttf')      format('truetype'); font-weight:900; font-style:normal; font-display:swap; }
+
+/* ── Thème : sombre par défaut ── */
+:root {
+  --bg: #191919;
+  --bg-rgb: 25 25 25;
+  --fg-rgb: 255 255 240;   /* texte (crème) */
+  --line: 255 255 240;     /* filets / bordures */
+  --gold: 246 195 36;      /* accent texte */
+  --card-bg: rgb(255 255 240 / 0.04);
+  --card-border: rgb(255 255 240 / 0.1);
+}
+html[data-theme='light'] {
+  --bg: #FFFFF0;
+  --bg-rgb: 255 255 240;
+  --fg-rgb: 32 32 32;      /* texte (encre #202020) */
+  --line: 25 25 25;
+  --gold: 120 92 10;      /* or assombri → contraste AA sur fond clair */
+  --card-bg: #ffffff;
+  --card-border: rgb(25 25 25 / 0.1);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--bg);
+    color: rgb(var(--fg-rgb));
+    font-family: 'Juturu', system-ui, sans-serif;
+    font-weight: 500;            /* Juturu Medium — corps plus lisible */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  p { font-weight: 500; }
+}
+
+@layer components {
+  .wrap { @apply max-w-6xl mx-auto px-6 lg:px-12; }
+
+  /* Display = Juturu Black — néo-futuriste, maximal */
+  .font-display {
+    font-family: 'Juturu', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+  }
+
+  /* Cartes nettes — bords 2px, coins 8px */
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 8px;
+  }
+  html[data-theme='light'] .card { box-shadow: 0 1px 4px rgba(25,25,25,0.05); }
+
+  .card-yellow {
+    background: rgba(246,195,36,0.07);
+    border: 2px solid rgba(246,195,36,0.35);
+    border-radius: 8px;
+  }
+
+  .card-solid-yellow {
+    background: #F6C324;
+    border-radius: 8px;
+    color: #181818;
+  }
+
+  /* Backward-compat (app reste inchangée) */
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+  }
+  html[data-theme='light'] .glass-card { box-shadow: 0 1px 3px rgba(25,25,25,0.04); }
+  .glass-card-yellow {
+    background: rgba(246,195,36,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(246,195,36,0.22);
+    border-radius: 20px;
+  }
+
+  .btn-yellow {
+    @apply inline-flex items-center gap-2 font-sans font-bold text-sm px-7 py-3.5 rounded-full
+           transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+    background-color: #F6C324;
+    color: #181818;
+  }
+  .btn-yellow:hover { box-shadow: 0 0 45px rgba(246,195,36,0.3); }
+
+  .btn-yellow-lg {
+    @apply inline-flex items-center gap-2.5 font-sans font-bold text-base px-9 py-4 rounded-full
+           transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+    background-color: #F6C324;
+    color: #181818;
+  }
+  .btn-yellow-lg:hover { box-shadow: 0 0 55px rgba(246,195,36,0.35); }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 font-sans font-medium text-sm px-7 py-3.5 rounded-full
+           transition-all duration-200 active:scale-[0.98];
+    border: 2px solid rgb(var(--fg-rgb) / 0.18);
+    color: rgb(var(--fg-rgb) / 0.8);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(246,195,36,0.5);
+    color: rgb(var(--fg-rgb));
+  }
+
+  .btn-ghost-lg {
+    @apply inline-flex items-center gap-2 font-sans font-medium text-base px-9 py-4 rounded-full
+           transition-all duration-200 active:scale-[0.98];
+    border: 2px solid rgb(var(--fg-rgb) / 0.2);
+    color: rgb(var(--fg-rgb) / 0.8);
+  }
+  .btn-ghost-lg:hover {
+    border-color: rgba(246,195,36,0.5);
+    color: rgb(var(--fg-rgb));
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium px-4 py-1.5 rounded-full;
+    border: 1px solid rgba(246,195,36,0.3);
+    color: rgb(var(--gold));
+    background: rgba(246,195,36,0.08);
+  }
+
+  .section-divider { border-top: 1px solid rgb(var(--fg-rgb) / 0.08); }
+}
+
+/* SplitText chars — set invisible before GSAP takes over */
+.split-char { display: inline-block; }
+
+/* Infinite sources marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 28s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+html[data-theme='light'] body::before { opacity: 0.15; }

@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.output/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Vite / Rollup cache
+.vite/
+*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+.cache/
+.temp/
+
+# Claude Code internal files
+.claude/
+.agents/
+skills-lock.json
+
+# Embedded repos (separate projects)
+my-video1/
+relayer-saas/
+
+# Vercel
+.vercel/

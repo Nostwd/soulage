@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soulage — Ta newsletter de créateur, sans la corvée</title>
+    <meta name="description" content="Soulage transforme tes articles, vidéos YouTube et posts en une newsletter à ton image — dans ton ton, ton style, prête à envoyer en 2 minutes." />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script>
+      // Applique le thème avant le paint (évite le flash)
+      (function () {
+        try {
+          var t = localStorage.getItem('soulage-theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
